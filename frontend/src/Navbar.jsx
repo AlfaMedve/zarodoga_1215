@@ -64,6 +64,12 @@ const Navbar = () => {
             </Link>
           )}
 
+          {loggedIn && role === "admin" && (
+            <Link to="/adminbejegyzes" className="link" onClick={() => setMenuOpen(false)}>
+              Admin
+            </Link>
+          )}
+
           {loggedIn && role === "user" && (
             <Link to="/user" className="link" onClick={() => setMenuOpen(false)}>
               User menü

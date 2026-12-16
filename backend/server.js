@@ -78,6 +78,23 @@ app.get('/bejegyzes', async (req, res) => {
     }
 });
 
+app.delete('/bejegyzesTorles/:id', async (req, res) => {
+    const {id}=req.params
+    try {
+        const [result] = await pool.query(`
+            delete from bejegyzes where bejegyzes_id=?
+            `,[ id ]);
+
+        res.status(200).json({message:"Sikeres törlés!"});
+
+    } catch (err) {
+        res.status(500).json({
+            error: 'Adatbázis hiba',
+            err
+        });
+    }
+});
+
 app.listen(port, () => {
     console.log(`Szerver fut: http://localhost:${port}`);
 });

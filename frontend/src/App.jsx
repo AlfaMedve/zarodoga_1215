@@ -18,6 +18,8 @@ import Proba from './Proba/Proba';
 
 import Bejegyzes from './Bejegyzes/Bejegyzes';
 
+import AdminBejegyzes from './Admin/AdminBejegyzes';
+
 
 const ProtectedRoute = ({ children, role }) => {
   const token = localStorage.getItem("token");
@@ -54,6 +56,15 @@ function App() {
             element={
               <ProtectedRoute role="admin">
                 <Admin />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route 
+            path="/adminbejegyzes"
+            element={
+              <ProtectedRoute role="admin">
+                <AdminBejegyzes />
               </ProtectedRoute>
             }
           />
